@@ -1,0 +1,6 @@
+#include "legacy/comparison/test_is_equal.c"
+#include "legacy/comparison/test_is_greather.c"
+#include "legacy/comparison/test_is_greather_or_equal.c"
+#include "legacy/comparison/test_is_less.c"
+#include "legacy/comparison/test_is_less_or_equal.c"
+#include "legacy/comparison/test_is_not_equal.c"
