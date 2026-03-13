@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "../../s21_decimal.h"
 #include "../test.h"
 
 static unsigned long long test_div_mix64(unsigned long long value) {

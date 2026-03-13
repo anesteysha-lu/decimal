@@ -7,7 +7,7 @@ LIB_NAME := $(PROJECT).a
 
 SRC_DIR := .
 TEST_DIR := ./tests
-SCRIPT_DIR := ../scripts
+SCRIPT_DIR := ./scripts
 BUILD_DIR ?= build
 OBJ_DIR := $(BUILD_DIR)/obj
 TEST_OBJ_DIR := $(BUILD_DIR)/test

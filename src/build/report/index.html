@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>s21_decimal coverage</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 32px auto; max-width: 1100px; padding: 0 20px; background: #f6f3ee; color: #1e1b18; }
+    h1, h2 { margin: 0 0 12px; }
+    p { margin: 0 0 16px; color: #4c4238; }
+    .card { background: #fffdf8; border: 1px solid #d9d1c7; border-radius: 16px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 12px 30px rgba(30, 27, 24, 0.06); }
+    .links { margin: 0 0 14px; }
+    .links a { color: #8d3a14; text-decoration: none; margin-right: 14px; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #ece2d7; }
+    th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #6f6256; }
+    .hit { color: #1f6b3b; font-weight: 700; }
+    .miss { color: #b33434; font-weight: 700; }
+    .muted { color: #776b60; }
+    a { color: #8d3a14; }
+  </style>
+</head>
+<body>
+  <h1>Coverage по функциям s21_decimal</h1>
+  <p>Сводка только по публичным группам. Внутренние хелперы исключены из отчёта. Для подробной раскраски строк используй ссылки на genhtml.</p>
+  <section class="card">
+    <h2>arithmetic</h2>
+    <div class="links">
+      <a href="lcov/src/s21_decimal_arithmetic.c.func.html">Функции</a>
+      <a href="lcov/src/s21_decimal_arithmetic.c.gcov.html">Строки</a>
+    </div>
+    <table>
+      <thead><tr><th>Функция</th><th>Вызовы</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>s21_div</td><td class="muted">1036</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_add</td><td class="muted">7219</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_sub</td><td class="muted">3618</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_mul</td><td class="muted">3397</td><td class="hit">Покрыта</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>comparison</h2>
+    <div class="links">
+      <a href="lcov/src/s21_decimal_comparison.c.func.html">Функции</a>
+      <a href="lcov/src/s21_decimal_comparison.c.gcov.html">Строки</a>
+    </div>
+    <table>
+      <thead><tr><th>Функция</th><th>Вызовы</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>s21_is_equal</td><td class="muted">41324</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_is_greater</td><td class="muted">24696</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_is_less</td><td class="muted">12544</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_is_less_or_equal</td><td class="muted">6272</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_is_greater_or_equal</td><td class="muted">6272</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_is_not_equal</td><td class="muted">6272</td><td class="hit">Покрыта</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>convertors</h2>
+    <div class="links">
+      <a href="lcov/src/s21_decimal_convertors.c.func.html">Функции</a>
+      <a href="lcov/src/s21_decimal_convertors.c.gcov.html">Строки</a>
+    </div>
+    <table>
+      <thead><tr><th>Функция</th><th>Вызовы</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>s21_from_decimal_to_int</td><td class="muted">523</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_from_decimal_to_float</td><td class="muted">526</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_from_int_to_decimal</td><td class="muted">522</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_from_float_to_decimal</td><td class="muted">530</td><td class="hit">Покрыта</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>other</h2>
+    <div class="links">
+      <a href="lcov/src/s21_decimal_other.c.func.html">Функции</a>
+      <a href="lcov/src/s21_decimal_other.c.gcov.html">Строки</a>
+    </div>
+    <table>
+      <thead><tr><th>Функция</th><th>Вызовы</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td>s21_floor</td><td class="muted">519</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_round</td><td class="muted">522</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_truncate</td><td class="muted">518</td><td class="hit">Покрыта</td></tr>
+        <tr><td>s21_negate</td><td class="muted">516</td><td class="hit">Покрыта</td></tr>
+      </tbody>
+    </table>
+  </section>
+</body>
+</html>
