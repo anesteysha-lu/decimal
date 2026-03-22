@@ -10,7 +10,6 @@ int s21_is_greater(s21_decimal val1, s21_decimal val2) {
   if (s21_is_zero(val1) && s21_is_zero(val2)) {
     return 0;
   }
-
   s21_get_sign_scale(val1, &sign1, &scale1);
   s21_get_sign_scale(val2, &sign2, &scale2);
   if (sign1 != sign2) {
@@ -31,7 +30,6 @@ int s21_is_equal(s21_decimal val1, s21_decimal val2) {
   int scale1 = 0;
   int scale2 = 0;
   int eq = 0;
-
   if (s21_is_zero(val1) && s21_is_zero(val2)) {
     return 1;
   }
