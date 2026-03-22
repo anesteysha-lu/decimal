@@ -235,9 +235,9 @@ START_TEST(from_decimal_to_float_rejects_invalid_decimal) {
 }
 END_TEST
 
-Suite *s21_convertors_suite(void) {
-  Suite *suite = suite_create("s21_convertors");
-  TCase *test_case = tcase_create("core");
+Suite* s21_convertors_suite(void) {
+  Suite* suite = suite_create("s21_convertors");
+  TCase* test_case = tcase_create("core");
 
   tcase_add_test(test_case, from_int_to_decimal_keeps_sign_and_value);
   tcase_add_loop_test(test_case, from_int_to_decimal_generated_cases, 0, 512);

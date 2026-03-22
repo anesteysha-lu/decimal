@@ -1,6 +1,6 @@
 #include "s21_decimal_internal.h"
 
-int s21_get_sign_scale(s21_decimal value, int *sign, int *scale) {
+int s21_get_sign_scale(s21_decimal value, int* sign, int* scale) {
   int er = 0;
 
   if (sign == NULL || scale == NULL) {
@@ -18,7 +18,7 @@ int s21_get_sign_scale(s21_decimal value, int *sign, int *scale) {
   return er;
 }
 
-int s21_put_sign_scale(s21_decimal *val, int sign, int scale) {
+int s21_put_sign_scale(s21_decimal* val, int sign, int scale) {
   if (val == NULL) {
     return 1;
   }
@@ -34,7 +34,7 @@ int s21_put_sign_scale(s21_decimal *val, int sign, int scale) {
   return 0;
 }
 
-int s21_put_in_big(s21_decimal value, s21_decimal_big *bigv) {
+int s21_put_in_big(s21_decimal value, s21_decimal_big* bigv) {
   if (bigv == NULL) {
     return 1;
   }
@@ -47,7 +47,7 @@ int s21_put_in_big(s21_decimal value, s21_decimal_big *bigv) {
   return 0;
 }
 
-int s21_make_64_to_32(uint64_t bigv, int *val) {
+int s21_make_64_to_32(uint64_t bigv, int* val) {
   if (val == NULL) {
     return 0;
   }
@@ -70,7 +70,7 @@ s21_decimal_big s21_big_64_to_bits(uint64_t val) {
   return valu;
 }
 
-int s21_min_add(s21_decimal *value, s21_decimal num) {
+int s21_min_add(s21_decimal* value, s21_decimal num) {
   int dig1 = 0;
   int dig2 = 0;
   int carr = 0;
@@ -95,7 +95,7 @@ int s21_min_add(s21_decimal *value, s21_decimal num) {
   return carr;
 }
 
-int s21_big_add(s21_decimal_big *value, s21_decimal_big num) {
+int s21_big_add(s21_decimal_big* value, s21_decimal_big num) {
   int dig1 = 0;
   int dig2 = 0;
   int carr = 0;
@@ -120,7 +120,7 @@ int s21_big_add(s21_decimal_big *value, s21_decimal_big num) {
   return carr;
 }
 
-int s21_min_sub(s21_decimal *value, s21_decimal num) {
+int s21_min_sub(s21_decimal* value, s21_decimal num) {
   int dig1 = 0;
   int dig2 = 0;
   int borr = 0;
@@ -149,7 +149,7 @@ int s21_min_sub(s21_decimal *value, s21_decimal num) {
   return 0;
 }
 
-int s21_big_sub(s21_decimal_big *value, s21_decimal_big num) {
+int s21_big_sub(s21_decimal_big* value, s21_decimal_big num) {
   int dig1 = 0;
   int dig2 = 0;
   int borr = 0;
@@ -211,7 +211,7 @@ int s21_is_zero(s21_decimal val) {
   return (ret == 0) ? 1 : 0;
 }
 
-void s21_make_zero(s21_decimal *value, int mod) {
+void s21_make_zero(s21_decimal* value, int mod) {
   if (value == NULL) {
     return;
   }
@@ -227,7 +227,7 @@ void s21_make_zero(s21_decimal *value, int mod) {
   }
 }
 
-void s21_big_make_zero(s21_decimal_big *value, int mod) {
+void s21_big_make_zero(s21_decimal_big* value, int mod) {
   if (value == NULL) {
     return;
   }
@@ -243,7 +243,7 @@ void s21_big_make_zero(s21_decimal_big *value, int mod) {
   }
 }
 
-void s21_10_div(s21_decimal *value, s21_decimal *ost) {
+void s21_10_div(s21_decimal* value, s21_decimal* ost) {
   uint64_t ostat = 0;
 
   if (value == NULL || ost == NULL) {
@@ -262,7 +262,7 @@ void s21_10_div(s21_decimal *value, s21_decimal *ost) {
   ost->bits[0] = (int)ostat;
 }
 
-void s21_big_10_div(s21_decimal_big *value, s21_decimal_big *ost) {
+void s21_big_10_div(s21_decimal_big* value, s21_decimal_big* ost) {
   uint64_t ostat = 0;
 
   if (value == NULL || ost == NULL) {
@@ -281,7 +281,7 @@ void s21_big_10_div(s21_decimal_big *value, s21_decimal_big *ost) {
   ost->bits[0] = (int)ostat;
 }
 
-int s21_copy(s21_decimal value, s21_decimal *result) {
+int s21_copy(s21_decimal value, s21_decimal* result) {
   if (result == NULL) {
     return 1;
   }
@@ -293,7 +293,7 @@ int s21_copy(s21_decimal value, s21_decimal *result) {
   return 0;
 }
 
-int s21_big_copy(s21_decimal_big value, s21_decimal_big *result) {
+int s21_big_copy(s21_decimal_big value, s21_decimal_big* result) {
   if (result == NULL) {
     return 1;
   }
@@ -305,7 +305,7 @@ int s21_big_copy(s21_decimal_big value, s21_decimal_big *result) {
   return 0;
 }
 
-int s21_get_cell_and_drob(s21_decimal *cell, s21_decimal *drob, int scale) {
+int s21_get_cell_and_drob(s21_decimal* cell, s21_decimal* drob, int scale) {
   s21_decimal ten = {{10, 0, 0, 0}};
   s21_decimal power = {{0, 0, 0, 0}};
   s21_decimal sdrob = {{0, 0, 0, 0}};
@@ -326,7 +326,7 @@ int s21_get_cell_and_drob(s21_decimal *cell, s21_decimal *drob, int scale) {
   return 0;
 }
 
-int s21_big_get_cell_and_drob(s21_decimal_big *cell, s21_decimal_big *drob,
+int s21_big_get_cell_and_drob(s21_decimal_big* cell, s21_decimal_big* drob,
                               int scale) {
   s21_decimal_big ten = {{10, 0, 0, 0, 0, 0, 0}};
   s21_decimal_big power = {{0, 0, 0, 0, 0, 0, 0}};
@@ -349,7 +349,7 @@ int s21_big_get_cell_and_drob(s21_decimal_big *cell, s21_decimal_big *drob,
   return 0;
 }
 
-int s21_min_mul(s21_decimal val1, s21_decimal val2, s21_decimal *result) {
+int s21_min_mul(s21_decimal val1, s21_decimal val2, s21_decimal* result) {
   s21_decimal val_mul = {{0, 0, 0, 0}};
   s21_decimal bits = {{0, 0, 0, 0}};
   uint64_t mul = 0;
@@ -384,7 +384,7 @@ int s21_min_mul(s21_decimal val1, s21_decimal val2, s21_decimal *result) {
 }
 
 int s21_big_mul(s21_decimal_big val1, s21_decimal_big val2,
-                s21_decimal_big *result) {
+                s21_decimal_big* result) {
   s21_decimal_big val_mul = {{0, 0, 0, 0, 0, 0, 0}};
   s21_decimal_big bits = {{0, 0, 0, 0, 0, 0, 0}};
   uint64_t mul = 0;
@@ -449,7 +449,7 @@ int s21_big_what_is_pos(s21_decimal_big val, int pos) {
   return num;
 }
 
-int s21_delete_zero(s21_decimal *drob, int *scale) {
+int s21_delete_zero(s21_decimal* drob, int* scale) {
   s21_decimal ost = {{0, 0, 0, 0}};
   s21_decimal buf = {{0, 0, 0, 0}};
 
@@ -498,7 +498,7 @@ int s21_is_mantis_full(s21_decimal_big val) {
   return (j == 3) ? 1 : 0;
 }
 
-int s21_if_mantis_full(s21_decimal_big *value, int *scale) {
+int s21_if_mantis_full(s21_decimal_big* value, int* scale) {
   int err = 0;
 
   if (value == NULL || scale == NULL) {
@@ -558,8 +558,8 @@ int s21_if_mantis_full(s21_decimal_big *value, int *scale) {
   return err;
 }
 
-int s21_big_make_one_scale(s21_decimal_big *drob1, s21_decimal_big *drob2,
-                           int *scale1, int scale2) {
+int s21_big_make_one_scale(s21_decimal_big* drob1, s21_decimal_big* drob2,
+                           int* scale1, int scale2) {
   if (drob1 == NULL || drob2 == NULL || scale1 == NULL) {
     return 1;
   }
@@ -583,8 +583,8 @@ int s21_big_make_one_scale(s21_decimal_big *drob1, s21_decimal_big *drob2,
   return 0;
 }
 
-int s21_big_join_cell_and_drob(s21_decimal_big *cel, s21_decimal_big drob,
-                               int *scale) {
+int s21_big_join_cell_and_drob(s21_decimal_big* cel, s21_decimal_big drob,
+                               int* scale) {
   if (cel == NULL || scale == NULL) {
     return 1;
   }
@@ -662,7 +662,7 @@ int s21_abs_is_equal(s21_decimal val1, s21_decimal val2, int scale1,
   return dig1;
 }
 
-int s21_change_beetwen(s21_decimal *val1, s21_decimal *val2) {
+int s21_change_beetwen(s21_decimal* val1, s21_decimal* val2) {
   s21_decimal buf = {{0, 0, 0, 0}};
 
   if (val1 == NULL || val2 == NULL) {

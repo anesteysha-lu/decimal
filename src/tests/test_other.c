@@ -398,9 +398,9 @@ START_TEST(negate_handles_512_generated_values) {
 }
 END_TEST
 
-Suite *s21_other_suite(void) {
-  Suite *suite = suite_create("s21_other");
-  TCase *test_case = tcase_create("core");
+Suite* s21_other_suite(void) {
+  Suite* suite = suite_create("s21_other");
+  TCase* test_case = tcase_create("core");
 
   tcase_add_test(test_case, floor_rounds_positive_fraction_down);
   tcase_add_test(test_case,

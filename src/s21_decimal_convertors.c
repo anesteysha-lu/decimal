@@ -1,10 +1,12 @@
-#include "s21_decimal_internal.h"
+
 
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#include "s21_decimal_internal.h"
 
 /* LCOV_EXCL_START */
 static int s21_convert_digit_count(uint64_t value) {
@@ -22,7 +24,7 @@ static int s21_convert_should_round_up(int round_digit, int sticky,
          (round_digit == 5 && (sticky || ((mantissa & 1u) != 0)));
 }
 
-static int s21_convert_big_mul_pow10(s21_decimal_big *value, int power) {
+static int s21_convert_big_mul_pow10(s21_decimal_big* value, int power) {
   s21_decimal_big ten = {{10, 0, 0, 0, 0, 0, 0}};
 
   if (value == NULL) {
@@ -38,7 +40,7 @@ static int s21_convert_big_mul_pow10(s21_decimal_big *value, int power) {
 }
 /* LCOV_EXCL_STOP */
 
-int s21_from_int_to_decimal(int src, s21_decimal *dst) {
+int s21_from_int_to_decimal(int src, s21_decimal* dst) {
   if (dst == NULL) {
     return 1;
   }
@@ -54,7 +56,7 @@ int s21_from_int_to_decimal(int src, s21_decimal *dst) {
   return 0;
 }
 
-int s21_from_float_to_decimal(float src, s21_decimal *dst) {
+int s21_from_float_to_decimal(float src, s21_decimal* dst) {
   if (dst == NULL) {
     return 1;
   }
@@ -83,7 +85,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
     return 1;
   }
 
-  char *exp_ptr = strchr(buffer, 'e');
+  char* exp_ptr = strchr(buffer, 'e');
   if (exp_ptr == NULL) {
     return 1;
   }
@@ -93,7 +95,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
   int digits_count = 0;
 
   digits[digits_count++] = buffer[0];
-  for (char *cursor = buffer + 2; cursor < exp_ptr; cursor++) {
+  for (char* cursor = buffer + 2; cursor < exp_ptr; cursor++) {
     digits[digits_count++] = *cursor;
   }
 
@@ -180,7 +182,7 @@ int s21_from_float_to_decimal(float src, s21_decimal *dst) {
   return 0;
 }
 
-int s21_from_decimal_to_int(s21_decimal src, int *dst) {
+int s21_from_decimal_to_int(s21_decimal src, int* dst) {
   if (dst == NULL) {
     return 1;
   }
@@ -223,7 +225,7 @@ int s21_from_decimal_to_int(s21_decimal src, int *dst) {
   return 0;
 }
 
-int s21_from_decimal_to_float(s21_decimal src, float *dst) {
+int s21_from_decimal_to_float(s21_decimal src, float* dst) {
   if (dst == NULL) {
     return 1;
   }

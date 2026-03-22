@@ -1,6 +1,6 @@
 #include "s21_decimal_internal.h"
 
-int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal* result) {
   int sign1 = 0;
   int sign2 = 0;
   int scale1 = 0;
@@ -27,13 +27,13 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
       s21_big_add(&bcel1, bcel2);
       error = s21_if_mantis_full(&bcel1, &scale1);
       if (error) {
-        return sign1? 2 : 1;
+        return sign1 ? 2 : 1;
       }
     } else {
       s21_big_add(&bcel1, bcel2);
       error = s21_is_overfull(bcel1);
       if (error) {
-        return sign1? 2 : 1;
+        return sign1 ? 2 : 1;
       }
     }
     *result = s21_put_big_to_dec(bcel1);
@@ -57,13 +57,13 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
       s21_big_sub(&bcel1, bcel2);
       error = s21_if_mantis_full(&bcel1, &scale1);
       if (error) {
-        return sign1? 2 : 1;
+        return sign1 ? 2 : 1;
       }
     } else {
       s21_big_sub(&bcel1, bcel2);
       error = s21_is_overfull(bcel1);
       if (error) {
-        return sign1? 2 : 1;
+        return sign1 ? 2 : 1;
       }
     }
     *result = s21_put_big_to_dec(bcel1);
@@ -73,7 +73,7 @@ int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
   return 0;
 }
 
-int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal* result) {
   int sign1 = 0;
   int sign2 = 0;
   int scale1 = 0;
@@ -90,7 +90,7 @@ int s21_sub(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
   return error;
 }
 
-int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal* result) {
   int sign1 = 0;
   int sign2 = 0;
   int scale1 = 0;
@@ -175,7 +175,7 @@ int s21_mul(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
   return 0;
 }
 
-int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal *result) {
+int s21_div(s21_decimal value_1, s21_decimal value_2, s21_decimal* result) {
   int sign1 = 0;
   int sign2 = 0;
   int scale1 = 0;

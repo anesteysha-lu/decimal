@@ -1,10 +1,10 @@
 #include "legacy/test.h"
 #include "test.h"
 
-Suite *s21_other_suite(void);
+Suite* s21_other_suite(void);
 
 int main(void) {
-  SRunner *runner = srunner_create(add_suite0());
+  SRunner* runner = srunner_create(add_suite0());
 
   srunner_add_suite(runner, add_suite1());
   srunner_add_suite(runner, add_suite2());

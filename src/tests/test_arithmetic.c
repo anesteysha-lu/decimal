@@ -260,9 +260,9 @@ START_TEST(div_max_by_tenth_overflows) {
 }
 END_TEST
 
-Suite *s21_arithmetic_suite(void) {
-  Suite *suite = suite_create("s21_arithmetic");
-  TCase *test_case = tcase_create("core");
+Suite* s21_arithmetic_suite(void) {
+  Suite* suite = suite_create("s21_arithmetic");
+  TCase* test_case = tcase_create("core");
 
   tcase_add_test(test_case, add_zero_zero_returns_zero);
   tcase_add_test(test_case, add_simple_positive_numbers);

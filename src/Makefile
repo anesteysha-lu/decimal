@@ -1,6 +1,7 @@
 CC := gcc
 AR := ar
 ARFLAGS := rcs
+PKG_CONFIG ?= pkg-config
 
 PROJECT := s21_decimal
 LIB_NAME := $(PROJECT).a
@@ -21,8 +22,8 @@ BASE_CFLAGS := $(CSTD) $(WARN)
 CFLAGS ?= $(BASE_CFLAGS)
 CPPFLAGS := -I$(SRC_DIR) -I$(TEST_DIR)
 
-CHECK_CFLAGS := $(shell pkg-config --cflags check)
-CHECK_LIBS := $(shell pkg-config --libs check)
+CHECK_CFLAGS := $(shell $(PKG_CONFIG) --cflags check 2>/dev/null)
+CHECK_LIBS := $(shell $(PKG_CONFIG) --libs check 2>/dev/null)
 CLANG_FORMAT := clang-format
 
 SRC_FILES := $(wildcard $(SRC_DIR)/*.c)
@@ -39,6 +40,8 @@ GCOV_BUILD_DIR := $(BUILD_DIR)/gcov
 GCOV_INFO := $(GCOV_BUILD_DIR)/coverage.info
 GCOV_FILTERED_INFO := $(GCOV_BUILD_DIR)/coverage.filtered.info
 COVERAGE_SUMMARY := $(REPORT_DIR)/index.html
+COVERAGE_HTML := $(GENHTML_DIR)/index.html
+SUMMARY_SCRIPT := $(SCRIPT_DIR)/render_coverage_summary.sh
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
@@ -69,7 +72,13 @@ $(TEST_BIN): $(SRC_OBJS) $(TEST_OBJS)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(SRC_OBJS) $(TEST_OBJS) $(CHECK_LIBS) $(LDFLAGS) -o $@
 
-test: $(TEST_BIN)
+check_deps:
+	@$(PKG_CONFIG) --exists check || { \
+		printf "Error: package 'check' not found. Install it or set PKG_CONFIG_PATH.\n"; \
+		exit 1; \
+	}
+
+test: check_deps $(TEST_BIN)
 	./$(TEST_BIN)
 
 style:
@@ -80,9 +89,9 @@ format:
 
 clang: format
 
-gcov_report:
+gcov_report: check_deps
 	$(MAKE) clean
-	-$(MAKE) COVERAGE=1 BUILD_DIR=$(GCOV_BUILD_DIR) test
+	$(MAKE) COVERAGE=1 BUILD_DIR=$(GCOV_BUILD_DIR) test
 	lcov --capture --directory $(GCOV_BUILD_DIR) --base-directory $(SRC_ROOT) --output-file $(GCOV_INFO)
 	lcov --ignore-errors unused --remove $(GCOV_INFO) \
 		"$(SRC_ROOT)/tests/*" "$(SRC_ROOT)/tests/legacy/*" \
@@ -91,11 +100,16 @@ gcov_report:
 		"/Applications/Xcode.app/*" "/usr/include/*" \
 		--output-file $(GCOV_FILTERED_INFO)
 	genhtml $(GCOV_FILTERED_INFO) --output-directory $(GENHTML_DIR)
-	$(SCRIPT_DIR)/render_coverage_summary.sh $(GCOV_FILTERED_INFO) $(COVERAGE_SUMMARY) lcov
-	@printf "HTML report: %s\n" "$(abspath $(COVERAGE_SUMMARY))"
-	@if command -v $(OPEN_CMD) >/dev/null 2>&1; then $(OPEN_CMD) $(COVERAGE_SUMMARY) >/dev/null 2>&1 || true; fi
+	@if [ -x "$(SUMMARY_SCRIPT)" ]; then \
+		$(SUMMARY_SCRIPT) $(GCOV_FILTERED_INFO) $(COVERAGE_SUMMARY) lcov; \
+		printf "HTML report: %s\n" "$(abspath $(COVERAGE_SUMMARY))"; \
+		if command -v $(OPEN_CMD) >/dev/null 2>&1; then $(OPEN_CMD) $(COVERAGE_SUMMARY) >/dev/null 2>&1 || true; fi; \
+	else \
+		printf "HTML report: %s\n" "$(abspath $(COVERAGE_HTML))"; \
+		if command -v $(OPEN_CMD) >/dev/null 2>&1; then $(OPEN_CMD) $(COVERAGE_HTML) >/dev/null 2>&1 || true; fi; \
+	fi
 
 clean:
 	rm -rf $(BUILD_DIR) $(LIB_NAME)
 
-.PHONY: all clean test style format clang gcov_report
+.PHONY: all clean check_deps test style format clang gcov_report

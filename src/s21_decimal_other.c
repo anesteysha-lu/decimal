@@ -1,6 +1,6 @@
 #include "s21_decimal_internal.h"
 
-int s21_floor(s21_decimal value, s21_decimal *result) {
+int s21_floor(s21_decimal value, s21_decimal* result) {
   int sign = 0;
   int scale = 0;
   if (result == NULL || s21_get_sign_scale(value, &sign, &scale)) {
@@ -33,7 +33,7 @@ int s21_floor(s21_decimal value, s21_decimal *result) {
   return 0;
 }
 
-int s21_round(s21_decimal value, s21_decimal *result) {
+int s21_round(s21_decimal value, s21_decimal* result) {
   int sign = 0;
   int scale = 0;
   if (result == NULL || s21_get_sign_scale(value, &sign, &scale)) {
@@ -64,8 +64,7 @@ int s21_round(s21_decimal value, s21_decimal *result) {
   }
 
   if (round_digit > 5 ||
-      (round_digit == 5 &&
-       (sticky || (((uint32_t)value.bits[0] & 1u) != 0)))) {
+      (round_digit == 5 && (sticky || (((uint32_t)value.bits[0] & 1u) != 0)))) {
     s21_min_add(&value, one);
   }
 
@@ -74,7 +73,7 @@ int s21_round(s21_decimal value, s21_decimal *result) {
   return 0;
 }
 
-int s21_truncate(s21_decimal value, s21_decimal *result) {
+int s21_truncate(s21_decimal value, s21_decimal* result) {
   int sign = 0;
   int scale = 0;
   if (result == NULL || s21_get_sign_scale(value, &sign, &scale)) {
@@ -96,7 +95,7 @@ int s21_truncate(s21_decimal value, s21_decimal *result) {
   return 0;
 }
 
-int s21_negate(s21_decimal value, s21_decimal *result) {
+int s21_negate(s21_decimal value, s21_decimal* result) {
   if (result == NULL) {
     return 1;
   }

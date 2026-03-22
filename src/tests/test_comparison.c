@@ -37,9 +37,9 @@ START_TEST(opposite_signed_zeros_are_equal) {
 }
 END_TEST
 
-Suite *s21_comparison_suite(void) {
-  Suite *suite = suite_create("s21_comparison");
-  TCase *test_case = tcase_create("core");
+Suite* s21_comparison_suite(void) {
+  Suite* suite = suite_create("s21_comparison");
+  TCase* test_case = tcase_create("core");
 
   tcase_add_test(test_case, equal_ignores_trailing_zeros);
   tcase_add_test(test_case, less_handles_negative_values);
