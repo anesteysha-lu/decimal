@@ -1,7 +1,7 @@
 #include "s21_decimal_internal.h"
 
 int s21_add(s21_decimal value_1, s21_decimal value_2, s21_decimal* result) {
-  int sign1 = 0;
+        int sign1 = 0;
   int sign2 = 0;
   int scale1 = 0;
   int scale2 = 0;
