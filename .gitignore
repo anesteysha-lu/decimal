@@ -51,3 +51,24 @@ Module.symvers
 Mkfile.old
 dkms.conf
 .vscode/
+
+# macOS
+.DS_Store
+
+# JetBrains / PyCharm / CLion
+.idea/
+
+# Coverage / test artifacts
+*.gcda
+*.gcno
+*.gcov
+coverage/
+report/
+gcov_report/
+html/
+lcov.info
+
+# Temporary files
+*.log
+*.tmp
+
